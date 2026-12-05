@@ -123,6 +123,13 @@
       color: #FFFFFF;
     }
 
+    .settings-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
     /* 中央マイクボタン（ヒーローアクション） */
     .mic-trigger {
       position: relative;
@@ -159,37 +166,6 @@
       0% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0.5); }
       70% { box-shadow: 0 0 0 14px rgba(255, 90, 95, 0); }
       100% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0); }
-    }
-
-    /* 保護者設定ボタン（長押しプログレス付き） */
-    .settings-btn {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border-radius: 50%;
-      overflow: hidden;
-    }
-
-    .settings-progress {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 3px solid var(--accent-primary);
-      opacity: 0;
-      transform: scale(0.8);
-      transition: opacity 0.2s;
-      pointer-events: none;
-    }
-
-    .settings-btn.holding .settings-progress {
-      opacity: 1;
-      animation: hold-fill 1.8s linear forwards;
-    }
-
-    @keyframes hold-fill {
-      0% { transform: scale(0.75); border-color: #94A3B8; }
-      100% { transform: scale(1); border-color: var(--accent-primary); }
     }
 
     /* メインキャンバスエリア */
@@ -234,7 +210,7 @@
       z-index: 1;
     }
 
-    /* お題バッジ（生成されたテーマを優しく表示） */
+    /* お題バッジ */
     .prompt-pill {
       position: absolute;
       top: 14px;
@@ -338,7 +314,7 @@
       cursor: pointer;
     }
 
-    /* 下部ツールドック（クレヨンパレット＆太さ・消しゴム） */
+    /* 下部ツールドック */
     .tool-dock {
       display: flex;
       align-items: center;
@@ -451,7 +427,7 @@
       transition: background-color 0.2s;
     }
 
-    /* モーダル共通（設定・確認ダイアログ） */
+    /* モーダル共通 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -572,7 +548,7 @@
       cursor: pointer;
     }
 
-    /* スマホ縦画面向けのレスポンシブ調整 */
+    /* スマホ縦画面向け調整 */
     @media (max-width: 760px) {
       .top-bar {
         height: 52px;
@@ -642,8 +618,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         <span>ほぞん</span>
       </button>
-      <button id="settingsBtn" class="icon-btn settings-btn" title="ほごしゃせってい（2びょうながおし）">
-        <div class="settings-progress"></div>
+      <button id="settingsBtn" class="icon-btn settings-btn" title="せってい">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
     </div>
@@ -690,14 +665,14 @@
   </footer>
 </div>
 
-<!-- 保護者設定モーダル -->
+<!-- 設定モーダル（SVG生成方式・シンプル構成） -->
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-card">
     <div class="modal-header">
-      <h2 class="modal-title">保護者設定（Gemini API）</h2>
+      <h2 class="modal-title">設定（Gemini API）</h2>
     </div>
     <p class="modal-desc">
-      APIキーはこの端末のブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。
+      APIキーはこの端末のブラウザ内（localStorage）にのみ保存されます。音声の聞き取りとSVGぬりえ線画の作成を1つのモデルで行います。
     </p>
 
     <div class="field-group">
@@ -707,32 +682,19 @@
     </div>
 
     <div class="field-group">
-      <label class="field-label" for="audioModelSelect">音声認識・プロンプト作成モデル</label>
-      <select id="audioModelSelect" class="field-select">
-        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite（推奨・高速＆低コスト）</option>
-        <option value="gemini-3.8-flash">Gemini 3.8 Flash（高精度・バランス）</option>
-        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite（省コスト・音声対応）</option>
-        <option value="gemini-3.6-flash">Gemini 3.6 Flash（安定・マルチモーダル）</option>
-        <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（最新・高性能）</option>
-        <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest（自動最新）</option>
+      <label class="field-label" for="modelSelect">使用する Gemini モデル（音声認識＋SVG線画生成）</label>
+      <select id="modelSelect" class="field-select">
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash（おすすめ・絵が上手＆高精度）</option>
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite（高速・無料枠に優しい）</option>
+        <option value="gemini-3.6-flash">Gemini 3.6 Flash（安定・バランス）</option>
+        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite（軽量・音声対応）</option>
+        <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（最新・高表現力）</option>
         <option value="gemini-flash-latest">Gemini Flash Latest（自動最新）</option>
+        <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest（自動最新・軽量）</option>
         <option value="custom">自由入力...</option>
       </select>
-      <input id="audioModelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-3.5-flash-lite" />
-    </div>
-
-    <div class="field-group">
-      <label class="field-label" for="imageModelSelect">塗り絵（画像生成）モデル</label>
-      <select id="imageModelSelect" class="field-select">
-        <option value="gemini-nano-banana-2.1">Nano Banana 2.1（推奨・高画質＆約5円/枚）</option>
-        <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite（最速＆約5円/枚）</option>
-        <option value="gemini-3.1-flash-image">Nano Banana 2（高精細・約10円/枚）</option>
-        <option value="gemini-3-pro-image">Nano Banana Pro（最高画質・約20円/枚）</option>
-        <option value="gemini-2.5-flash-image">Nano Banana（従来モデル・約6円/枚）</option>
-        <option value="custom">自由入力...</option>
-      </select>
-      <input id="imageModelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-nano-banana-2.1" />
-      <div class="field-hint">モデル名に応じて Gemini API / Imagen API を自動判別して呼び出します。</div>
+      <input id="modelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-3.8-flash" />
+      <div class="field-hint">※ 上位モデルほどSVGの線画がかわいく丁寧になります。無料枠の上限に当たる場合は Lite 系へ切り替えてみてください。</div>
     </div>
 
     <div class="modal-actions">
@@ -759,11 +721,10 @@
   // ===== 1. 状態管理・定数 =====
   const STORAGE_KEYS = {
     API_KEY: 'nurie_gemini_api_key',
-    AUDIO_MODEL: 'nurie_audio_model',
-    IMAGE_MODEL: 'nurie_image_model'
+    MODEL: 'nurie_audio_model'
   };
 
-  // 5歳児が使いやすい厳選12色（クレヨン調の鮮やかな発色）
+  // 5歳児が使いやすい厳選12色
   const CRAYON_COLORS = [
     { name: 'あか', hex: '#EF4444' },
     { name: 'ぴんく', hex: '#F472B6' },
@@ -820,10 +781,8 @@
   const settingsBtn = document.getElementById('settingsBtn');
   const settingsModal = document.getElementById('settingsModal');
   const apiKeyInput = document.getElementById('apiKeyInput');
-  const audioModelSelect = document.getElementById('audioModelSelect');
-  const audioModelCustom = document.getElementById('audioModelCustom');
-  const imageModelSelect = document.getElementById('imageModelSelect');
-  const imageModelCustom = document.getElementById('imageModelCustom');
+  const modelSelect = document.getElementById('modelSelect');
+  const modelCustom = document.getElementById('modelCustom');
   const saveSettingsBtn = document.getElementById('saveSettingsBtn');
   const closeSettingsBtn = document.getElementById('closeSettingsBtn');
 
@@ -836,7 +795,6 @@
     const rect = paperBoard.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // 既存の描画内容を退避
     let tempPaint = null;
     if (paintCanvas.width > 0 && paintCanvas.height > 0) {
       tempPaint = document.createElement('canvas');
@@ -896,37 +854,64 @@
     lineartCtx.closePath();
     lineartCtx.stroke();
 
-    // にっこりおめめ
     lineartCtx.fillStyle = '#111111';
     lineartCtx.beginPath();
     lineartCtx.arc(cx - r * 0.16, cy - r * 0.04, 6, 0, Math.PI * 2);
     lineartCtx.arc(cx + r * 0.16, cy - r * 0.04, 6, 0, Math.PI * 2);
     lineartCtx.fill();
 
-    // おくち
     lineartCtx.beginPath();
     lineartCtx.arc(cx, cy + r * 0.04, r * 0.12, 0.15 * Math.PI, 0.85 * Math.PI);
     lineartCtx.stroke();
   }
 
   function renderLineArtFromUrl(dataUrl) {
-    const img = new Image();
-    img.onload = () => {
-      const w = paperBoard.clientWidth;
-      const h = paperBoard.clientHeight;
-      lineartCtx.fillStyle = '#FFFFFF';
-      lineartCtx.fillRect(0, 0, w, h);
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const w = paperBoard.clientWidth;
+        const h = paperBoard.clientHeight;
+        lineartCtx.fillStyle = '#FFFFFF';
+        lineartCtx.fillRect(0, 0, w, h);
 
-      // アスペクト比を維持して中央に大きく配置
-      const scale = Math.min((w * 0.92) / img.width, (h * 0.92) / img.height);
-      const drawW = img.width * scale;
-      const drawH = img.height * scale;
-      const offsetX = (w - drawW) / 2;
-      const offsetY = (h - drawH) / 2;
+        const imgW = img.naturalWidth || 800;
+        const imgH = img.naturalHeight || 600;
+        const scale = Math.min((w * 0.92) / imgW, (h * 0.92) / imgH);
+        const drawW = imgW * scale;
+        const drawH = imgH * scale;
+        const offsetX = (w - drawW) / 2;
+        const offsetY = (h - drawH) / 2;
 
-      lineartCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
-    };
-    img.src = dataUrl;
+        lineartCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        resolve();
+      };
+      img.onerror = () => reject(new Error('SVG画像の読み込みに失敗しました。もう一度おはなししてみてください。'));
+      img.src = dataUrl;
+    });
+  }
+
+  // SVGテキストを安全にData URLへ変換
+  function sanitizeSvgToDataUrl(rawSvg) {
+    let svg = (rawSvg || '').trim();
+    // コードブロック記号が混ざった場合に除去
+    svg = svg.replace(/^```(?:svg|xml)?\s*/i, '').replace(/\s*```$/i, '');
+
+    const startIdx = svg.indexOf('<svg');
+    const endIdx = svg.lastIndexOf('</svg>');
+    if (startIdx === -1 || endIdx === -1) {
+      throw new Error('SVGデータが正しく生成されませんでした。もう一度お試しください。');
+    }
+    svg = svg.slice(startIdx, endIdx + 6);
+
+    // xmlnsやwidth/heightを補完してiOS Safariでも確実に描画されるようにする
+    if (!/xmlns=/.test(svg)) {
+      svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    if (!/\bwidth=/.test(svg.slice(0, svg.indexOf('>')))) {
+      svg = svg.replace('<svg', '<svg width="800" height="600"');
+    }
+
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   // ===== 4. パレット＆ツールUI構築 =====
@@ -1001,7 +986,6 @@
     state.lastX = x;
     state.lastY = y;
 
-    // タップだけでも点を打てるようにする
     paintCtx.save();
     paintCtx.globalCompositeOperation = state.isEraser ? 'destination-out' : 'source-over';
     paintCtx.fillStyle = state.color;
@@ -1074,14 +1058,11 @@
     out.height = paintCanvas.height;
     const octx = out.getContext('2d');
 
-    // 白背景
     octx.fillStyle = '#FFFFFF';
     octx.fillRect(0, 0, out.width, out.height);
 
-    // 塗りレイヤー
     octx.drawImage(paintCanvas, 0, 0);
 
-    // 線画レイヤーを乗算合成
     octx.globalCompositeOperation = 'multiply';
     octx.drawImage(lineartCanvas, 0, 0);
 
@@ -1092,12 +1073,11 @@
     link.click();
   });
 
-  // ===== 7. 音声録音 & Gemini API 連携 =====
+  // ===== 7. 音声録音 & Gemini API（SVG線画生成） =====
   function getSettings() {
     return {
       apiKey: localStorage.getItem(STORAGE_KEYS.API_KEY) || '',
-      audioModel: localStorage.getItem(STORAGE_KEYS.AUDIO_MODEL) || 'gemini-3.5-flash-lite',
-      imageModel: localStorage.getItem(STORAGE_KEYS.IMAGE_MODEL) || 'gemini-nano-banana-2.1'
+      model: localStorage.getItem(STORAGE_KEYS.MODEL) || 'gemini-3.8-flash'
     };
   }
 
@@ -1127,7 +1107,6 @@
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      // Safari(iOS/iPadOS)はaudio/mp4、Chrome/Androidはaudio/webmを優先
       const mimeType = MediaRecorder.isTypeSupported('audio/webm')
         ? 'audio/webm'
         : MediaRecorder.isTypeSupported('audio/mp4')
@@ -1147,7 +1126,7 @@
         stream.getTracks().forEach(t => t.stop());
         const actualMime = state.mediaRecorder.mimeType || 'audio/mp4';
         const audioBlob = new Blob(state.audioChunks, { type: actualMime });
-        await processVoiceToColoringPage(audioBlob, actualMime);
+        await processVoiceToSvgColoringPage(audioBlob, actualMime);
       };
 
       state.mediaRecorder.start();
@@ -1184,28 +1163,36 @@
     });
   }
 
-  async function processVoiceToColoringPage(audioBlob, mimeType) {
-    const { apiKey, audioModel, imageModel } = getSettings();
+  async function processVoiceToSvgColoringPage(audioBlob, mimeType) {
+    const { apiKey, model } = getSettings();
 
     try {
-      showStatus('おしゃべりを ききとっているよ…', 'ちょっと まってね！', { loading: true });
+      showStatus('ぬりえを かいているよ！', 'おしゃべりを きいて すてきな せんをかいているよ〜', { loading: true });
 
       const base64Audio = await blobToBase64(audioBlob);
-
-      // Step 1: 音声を直接Geminiへ送り、子どもの意図理解＋塗り絵プロンプト生成
-      const step1Url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(audioModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const systemInstruction = `
-あなたは5歳の子ども向け塗り絵アプリのアシスタントです。
-添付された子どもの音声を聞き取り、JSON形式のみで出力してください。
-ルール:
-1. child_title: 子どもが喜ぶひらがな中心の短いタイトル（例：「ケーキをたべる きょうりゅう」「かわいい うさぎさん」）
-2. image_prompt: 画像生成AIに渡す英語プロンプト。5歳児が指で塗りやすいように、以下を必ず含めて具体化すること。
-   "Children's coloring book page for a 5-year-old kid, thick bold black outlines, pure white background, simple cute shapes, large closed regions easy to color, no shading, no grayscale, no gradients, no text, clean black and white line art only, centered composition"
-3. 音声が聞き取れない・無音だった場合は、かわいい動物や乗り物の楽しい塗り絵を自動提案すること。
+あなたは5歳の子ども向け塗り絵アプリ専属のプロの絵本イラストレーターです。
+添付された子どもの音声リクエストを聞き取り、そのまま塗り絵として遊べる高品質な白黒線画SVGを作成し、JSON形式のみで出力してください。
+
+【出力JSONルール】
+1. child_title: 子どもが喜ぶひらがな中心の短いタイトル（例：「にっこり きょうりゅう」「いちごと うさぎさん」）
+2. svg_code: 以下のデザイン仕様を厳守した完全な <svg>...</svg> 文字列。
+
+【塗り絵SVGのデザイン仕様（厳守）】
+- ルート要素は必ず <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"> とすること。
+- 背景として最初に <rect width="800" height="600" fill="#FFFFFF"/> を敷くこと。
+- 5歳児が指で塗りやすいように、モチーフは画面中央に大きく（全体の70〜85%を占めるサイズで）バランス良く配置すること。
+- 線のスタイル：すべての輪郭は黒（stroke="#111111"）、太めの線（stroke-width="6"〜"8"）、角と端は丸く（stroke-linecap="round" stroke-linejoin="round"）すること。
+- 塗りのスタイル：塗り絵なので着色（赤や青など）は禁止！パーツの重なりを綺麗に見せるため、基本は fill="#FFFFFF" にすること。目玉や小さな鼻などのポイントのみ fill="#111111" を使ってよい。
+- 表現力：単調な丸や四角の羅列にせず、<path> の滑らかなベジェ曲線（C, Q）を積極的に使い、日本の可愛い絵本のような親しみやすく完成度の高いイラストにすること。
+- 背景のアクセント：周囲に太陽・雲・星・ハート・お花・草などの塗りやすい大きなワンポイントを2〜4個添えると子どもが喜ぶ。
+- <text> タグ（文字）や外部画像・グラデーション・影は一切使わないこと。
+- 音声が聞き取れない・無音だった場合は、かわいい動物や乗り物の楽しい塗り絵を自動で描くこと。
 `;
 
-      const step1Res = await fetch(step1Url, {
+      const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1213,48 +1200,45 @@
           contents: [{
             parts: [
               { inlineData: { mimeType: mimeType.split(';')[0], data: base64Audio } },
-              { text: 'この音声リクエストから塗り絵のJSONを作成してください。' }
+              { text: 'この音声リクエストをもとに、5歳児が喜ぶかわいい塗り絵のタイトルとSVGコードを作成してください。' }
             ]
           }],
           generationConfig: {
+            maxOutputTokens: 8192,
             responseMimeType: 'application/json',
             responseSchema: {
               type: 'OBJECT',
               properties: {
                 child_title: { type: 'STRING' },
-                image_prompt: { type: 'STRING' }
+                svg_code: { type: 'STRING' }
               },
-              required: ['child_title', 'image_prompt']
+              required: ['child_title', 'svg_code']
             }
           }
         })
       });
 
-      if (!step1Res.ok) {
-        const errText = await step1Res.text();
-        throw new Error(`音声解析エラー (${step1Res.status}): ${errText}`);
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`APIエラー (${res.status}): ${errText}`);
       }
 
-      const step1Json = await step1Res.json();
-      const rawText = step1Json.candidates?.[0]?.content?.parts?.[0]?.text;
+      const json = await res.json();
+      const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        throw new Error('モデルから応答が返ってきませんでした。');
+      }
+
       const parsed = JSON.parse(rawText);
+      const svgDataUrl = sanitizeSvgToDataUrl(parsed.svg_code);
 
-      showStatus(
-        `「${parsed.child_title}」を かいているよ！`,
-        'もうすぐ できあがるよ〜！',
-        { loading: true }
-      );
-
-      // Step 2: 塗り絵の線画生成（モデル名に応じてエンドポイントを自動切替）
-      const generatedDataUrl = await generateLineArtImage(apiKey, imageModel, parsed.image_prompt);
-
-      // キャンバスを更新（既存の塗りをリセット）
+      // 既存の塗りをリセットして新しい線画を描画
       state.history = [];
       undoBtn.disabled = true;
       paintCtx.clearRect(0, 0, paperBoard.clientWidth, paperBoard.clientHeight);
 
-      state.currentLineArtDataUrl = generatedDataUrl;
-      renderLineArtFromUrl(generatedDataUrl);
+      state.currentLineArtDataUrl = svgDataUrl;
+      await renderLineArtFromUrl(svgDataUrl);
 
       promptPill.textContent = `🎨 ${parsed.child_title}`;
       promptPill.classList.add('visible');
@@ -1267,86 +1251,8 @@
     }
   }
 
-  async function generateLineArtImage(apiKey, modelName, prompt) {
-    // Imagen系モデルの場合（:predict エンドポイント）
-    if (modelName.toLowerCase().startsWith('imagen-')) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:predict?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          instances: [{ prompt }],
-          parameters: {
-            sampleCount: 1,
-            aspectRatio: '4:3'
-          }
-        })
-      });
-
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`Imagen生成エラー (${res.status}): ${errText}`);
-      }
-
-      const data = await res.json();
-      const b64 = data.predictions?.[0]?.bytesBase64Encoded;
-      if (!b64) throw new Error('画像データが返却されませんでした。');
-      return `data:image/png;base64,${b64}`;
-    }
-
-    // Gemini / Nano Banana 系画像生成モデルの場合（:generateContent エンドポイント）
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseModalities: ['IMAGE']
-        }
-      })
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`画像生成エラー (${res.status}): ${errText}`);
-    }
-
-    const data = await res.json();
-    const parts = data.candidates?.[0]?.content?.parts || [];
-    const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
-    if (!imgPart) {
-      throw new Error('画像データが生成されませんでした。別の画像生成モデルをお試しください。');
-    }
-
-    const mime = imgPart.inlineData.mimeType || 'image/png';
-    return `data:${mime};base64,${imgPart.inlineData.data}`;
-  }
-
-  // ===== 8. 保護者設定モーダル＆2秒長押しロック =====
-  let holdTimer = null;
-
-  const startHold = (e) => {
-    e.preventDefault();
-    settingsBtn.classList.add('holding');
-    holdTimer = setTimeout(() => {
-      settingsBtn.classList.remove('holding');
-      openSettingsModal();
-    }, 1800);
-  };
-
-  const cancelHold = () => {
-    settingsBtn.classList.remove('holding');
-    if (holdTimer) {
-      clearTimeout(holdTimer);
-      holdTimer = null;
-    }
-  };
-
-  settingsBtn.addEventListener('pointerdown', startHold);
-  settingsBtn.addEventListener('pointerup', cancelHold);
-  settingsBtn.addEventListener('pointerleave', cancelHold);
-  settingsBtn.addEventListener('pointercancel', cancelHold);
+  // ===== 8. 設定モーダル（通常タップで開閉） =====
+  settingsBtn.addEventListener('click', openSettingsModal);
 
   function syncSelectAndCustom(selectEl, customEl, savedVal) {
     const options = Array.from(selectEl.options).map(o => o.value);
@@ -1360,19 +1266,14 @@
     }
   }
 
-  audioModelSelect.addEventListener('change', () => {
-    audioModelCustom.style.display = audioModelSelect.value === 'custom' ? 'block' : 'none';
-  });
-
-  imageModelSelect.addEventListener('change', () => {
-    imageModelCustom.style.display = imageModelSelect.value === 'custom' ? 'block' : 'none';
+  modelSelect.addEventListener('change', () => {
+    modelCustom.style.display = modelSelect.value === 'custom' ? 'block' : 'none';
   });
 
   function openSettingsModal() {
-    const { apiKey, audioModel, imageModel } = getSettings();
+    const { apiKey, model } = getSettings();
     apiKeyInput.value = apiKey;
-    syncSelectAndCustom(audioModelSelect, audioModelCustom, audioModel);
-    syncSelectAndCustom(imageModelSelect, imageModelCustom, imageModel);
+    syncSelectAndCustom(modelSelect, modelCustom, model);
     settingsModal.classList.add('open');
   }
 
@@ -1383,22 +1284,17 @@
       return;
     }
 
-    const audioM = audioModelSelect.value === 'custom'
-      ? audioModelCustom.value.trim()
-      : audioModelSelect.value;
+    const selectedModel = modelSelect.value === 'custom'
+      ? modelCustom.value.trim()
+      : modelSelect.value;
 
-    const imageM = imageModelSelect.value === 'custom'
-      ? imageModelCustom.value.trim()
-      : imageModelSelect.value;
-
-    if (!audioM || !imageM) {
+    if (!selectedModel) {
       alert('使用するモデル名を入力してください。');
       return;
     }
 
     localStorage.setItem(STORAGE_KEYS.API_KEY, key);
-    localStorage.setItem(STORAGE_KEYS.AUDIO_MODEL, audioM);
-    localStorage.setItem(STORAGE_KEYS.IMAGE_MODEL, imageM);
+    localStorage.setItem(STORAGE_KEYS.MODEL, selectedModel);
     settingsModal.classList.remove('open');
   });
 
