@@ -709,23 +709,29 @@
     <div class="field-group">
       <label class="field-label" for="audioModelSelect">音声認識・プロンプト作成モデル</label>
       <select id="audioModelSelect" class="field-select">
-        <option value="gemini-2.5-flash">gemini-2.5-flash（推奨・高速）</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro（高精度）</option>
-        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite（推奨・高速＆低コスト）</option>
+        <option value="gemini-3.8-flash">Gemini 3.8 Flash（高精度・バランス）</option>
+        <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite（省コスト・音声対応）</option>
+        <option value="gemini-3.6-flash">Gemini 3.6 Flash（安定・マルチモーダル）</option>
+        <option value="gemini-4-hydrogen">Gemini 4 Hydrogen（最新・高性能）</option>
+        <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest（自動最新）</option>
+        <option value="gemini-flash-latest">Gemini Flash Latest（自動最新）</option>
         <option value="custom">自由入力...</option>
       </select>
-      <input id="audioModelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-2.5-flash" />
+      <input id="audioModelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-3.5-flash-lite" />
     </div>
 
     <div class="field-group">
       <label class="field-label" for="imageModelSelect">塗り絵（画像生成）モデル</label>
       <select id="imageModelSelect" class="field-select">
-        <option value="gemini-2.5-flash-image">gemini-2.5-flash-image（Gemini ネイティブ画像生成）</option>
-        <option value="imagen-3.0-generate-002">imagen-3.0-generate-002（Imagen 3）</option>
-        <option value="gemini-2.0-flash-exp-image-generation">gemini-2.0-flash-exp-image-generation</option>
+        <option value="gemini-nano-banana-2.1">Nano Banana 2.1（推奨・高画質＆約5円/枚）</option>
+        <option value="gemini-3.1-flash-lite-image">Nano Banana 2 Lite（最速＆約5円/枚）</option>
+        <option value="gemini-3.1-flash-image">Nano Banana 2（高精細・約10円/枚）</option>
+        <option value="gemini-3-pro-image">Nano Banana Pro（最高画質・約20円/枚）</option>
+        <option value="gemini-2.5-flash-image">Nano Banana（従来モデル・約6円/枚）</option>
         <option value="custom">自由入力...</option>
       </select>
-      <input id="imageModelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-2.5-flash-image / imagen-3.0-generate-002" />
+      <input id="imageModelCustom" class="field-input" style="display:none; margin-top:8px;" type="text" placeholder="例: gemini-nano-banana-2.1" />
       <div class="field-hint">モデル名に応じて Gemini API / Imagen API を自動判別して呼び出します。</div>
     </div>
 
@@ -861,7 +867,7 @@
     }
   }
 
-  // 初回起動時のサンプル線画（星と虹のシンプルな塗り絵）
+  // 初回起動時のサンプル線画（かわいいお星さま）
   function drawWelcomeSample() {
     const w = paperBoard.clientWidth;
     const h = paperBoard.clientHeight;
@@ -878,7 +884,6 @@
     lineartCtx.lineCap = 'round';
     lineartCtx.lineJoin = 'round';
 
-    // かわいいお星さまの線画
     lineartCtx.beginPath();
     for (let i = 0; i < 10; i++) {
       const radius = i % 2 === 0 ? r : r * 0.48;
@@ -1091,8 +1096,8 @@
   function getSettings() {
     return {
       apiKey: localStorage.getItem(STORAGE_KEYS.API_KEY) || '',
-      audioModel: localStorage.getItem(STORAGE_KEYS.AUDIO_MODEL) || 'gemini-2.5-flash',
-      imageModel: localStorage.getItem(STORAGE_KEYS.IMAGE_MODEL) || 'gemini-2.5-flash-image'
+      audioModel: localStorage.getItem(STORAGE_KEYS.AUDIO_MODEL) || 'gemini-3.5-flash-lite',
+      imageModel: localStorage.getItem(STORAGE_KEYS.IMAGE_MODEL) || 'gemini-nano-banana-2.1'
     };
   }
 
@@ -1289,7 +1294,7 @@
       return `data:image/png;base64,${b64}`;
     }
 
-    // Gemini系画像生成モデルの場合（:generateContent エンドポイント）
+    // Gemini / Nano Banana 系画像生成モデルの場合（:generateContent エンドポイント）
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
       method: 'POST',
