@@ -130,7 +130,7 @@
       border-radius: 50%;
     }
 
-    /* 中央マイクボタン（ヒーローアクション） */
+    /* 中央マイクボタン */
     .mic-trigger {
       position: relative;
       display: inline-flex;
@@ -215,21 +215,21 @@
       z-index: 1;
     }
 
-    /* お題バッジ */
+    /* お題バッジ（絵の邪魔になりにくい控えめな配置） */
     .prompt-pill {
       position: absolute;
-      top: 14px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 5;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 6px 18px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 4px 14px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-primary);
       pointer-events: none;
@@ -678,7 +678,7 @@
       <div id="statusOverlay" class="status-overlay">
         <div id="statusSpinner" class="magic-spinner"></div>
         <h2 id="statusTitle" class="status-title">きいているよ…</h2>
-        <p id="statusSub" class="status-sub">「きょうりゅう」「うさぎとケーキ」みたいに<br>かきたいものを おしえてね！</p>
+        <p id="statusSub" class="status-sub">かきたいものを おはなししてね！</p>
         <button id="stopRecBtn" class="stop-rec-btn" style="display:none;">いいおわった！</button>
       </div>
     </div>
@@ -719,9 +719,9 @@
     </p>
 
     <div class="field-group">
-      <label class="field-label" for="apiKeyInput">Gemini API キー（塗り絵専用プロジェクト推奨）</label>
+      <label class="field-label" for="apiKeyInput">Gemini API キー</label>
       <input id="apiKeyInput" class="field-input" type="password" placeholder="AIzaSy..." autocomplete="off" />
-      <div class="field-hint">Google AI Studio で課金（Billing）を有効にした専用プロジェクトのAPIキーを入力してください。</div>
+      <div class="field-hint">Google AI Studio で課金（プリペイド等）を有効にしたAPIキーを入力してください。</div>
     </div>
 
     <div class="field-group">
@@ -784,7 +784,7 @@
   </div>
 </div>
 
-<!-- 1日の上限到達モーダル（子ども向け） -->
+<!-- 1日の上限到達モーダル -->
 <div id="limitModal" class="modal-backdrop">
   <div class="modal-card" style="max-width: 360px; text-align: center;">
     <div style="font-size: 44px; margin-bottom: 8px;">🌙</div>
@@ -807,7 +807,6 @@
     USAGE_LOG: 'nurie_daily_usage_log'
   };
 
-  // 5歳児が使いやすい厳選12色
   const CRAYON_COLORS = [
     { name: 'あか', hex: '#EF4444' },
     { name: 'ぴんく', hex: '#F472B6' },
@@ -882,7 +881,7 @@
   const limitModal = document.getElementById('limitModal');
   const closeLimitBtn = document.getElementById('closeLimitBtn');
 
-  // ===== 3. 日次カウント管理 =====
+  // ===== 3. 日次カウント＆設定管理 =====
   function getTodayKey() {
     const now = new Date();
     const y = now.getFullYear();
@@ -927,7 +926,31 @@
       : `今日: ${count} / ${limitVal}回`;
   }
 
-  // ===== 4. キャンバス初期化 & リサイズ =====
+  // キャンバスの縦横比から最適な構図・アスペクト比を判定
+  function getCanvasOrientationInfo() {
+    const w = paperBoard.clientWidth || 800;
+    const h = paperBoard.clientHeight || 600;
+    const ratio = w / h;
+
+    if (ratio > 1.15) {
+      return {
+        aspectRatio: '4:3',
+        promptHint: 'wide landscape composition matching a horizontal page, filling almost the entire frame edge-to-edge with minimal white margins'
+      };
+    }
+    if (ratio < 0.85) {
+      return {
+        aspectRatio: '3:4',
+        promptHint: 'tall portrait composition matching a vertical page, filling almost the entire frame edge-to-edge with minimal white margins'
+      };
+    }
+    return {
+      aspectRatio: '1:1',
+      promptHint: 'square composition filling almost the entire frame edge-to-edge with minimal white margins'
+    };
+  }
+
+  // ===== 4. キャンバス初期化 & オートクロップ描画 =====
   function setupCanvases() {
     const rect = paperBoard.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -967,7 +990,7 @@
     const h = paperBoard.clientHeight;
     const cx = w / 2;
     const cy = h / 2;
-    const r = Math.min(w, h) * 0.32;
+    const r = Math.min(w, h) * 0.42;
 
     lineartCtx.clearRect(0, 0, w, h);
     lineartCtx.fillStyle = '#FFFFFF';
@@ -992,8 +1015,8 @@
 
     lineartCtx.fillStyle = '#111111';
     lineartCtx.beginPath();
-    lineartCtx.arc(cx - r * 0.16, cy - r * 0.04, 6, 0, Math.PI * 2);
-    lineartCtx.arc(cx + r * 0.16, cy - r * 0.04, 6, 0, Math.PI * 2);
+    lineartCtx.arc(cx - r * 0.16, cy - r * 0.04, 7, 0, Math.PI * 2);
+    lineartCtx.arc(cx + r * 0.16, cy - r * 0.04, 7, 0, Math.PI * 2);
     lineartCtx.fill();
 
     lineartCtx.beginPath();
@@ -1001,6 +1024,66 @@
     lineartCtx.stroke();
   }
 
+  // 画像の白い余白を自動検出し、線画部分のバウンディングボックスを返す
+  function detectContentBounds(img) {
+    const maxScanDim = 512;
+    const scanScale = Math.min(1, maxScanDim / Math.max(img.width, img.height));
+    const sw = Math.max(1, Math.round(img.width * scanScale));
+    const sh = Math.max(1, Math.round(img.height * scanScale));
+
+    const scanCanvas = document.createElement('canvas');
+    scanCanvas.width = sw;
+    scanCanvas.height = sh;
+    const sctx = scanCanvas.getContext('2d', { willReadFrequently: true });
+    sctx.fillStyle = '#FFFFFF';
+    sctx.fillRect(0, 0, sw, sh);
+    sctx.drawImage(img, 0, 0, sw, sh);
+
+    const data = sctx.getImageData(0, 0, sw, sh).data;
+    // 最外周2pxのゴミノイズを無視しつつ非白ピクセルを検出
+    const edgeIgnore = 2;
+    const whiteThreshold = 240;
+
+    let minX = sw, minY = sh, maxX = -1, maxY = -1;
+
+    for (let y = edgeIgnore; y < sh - edgeIgnore; y++) {
+      for (let x = edgeIgnore; x < sw - edgeIgnore; x++) {
+        const idx = (y * sw + x) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+        const a = data[idx + 3];
+
+        if (a > 20 && (r < whiteThreshold || g < whiteThreshold || b < whiteThreshold)) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    // 検出できなかった場合は元画像全体を返す
+    if (maxX <= minX || maxY <= minY) {
+      return { sx: 0, sy: 0, sw: img.width, sh: img.height };
+    }
+
+    // 元の解像度座標に戻し、線が切れないよう1.5%だけ安全パディングを足す
+    const rawX = minX / scanScale;
+    const rawY = minY / scanScale;
+    const rawW = (maxX - minX + 1) / scanScale;
+    const rawH = (maxY - minY + 1) / scanScale;
+
+    const pad = Math.max(4, Math.round(Math.max(rawW, rawH) * 0.015));
+    const sx = Math.max(0, Math.floor(rawX - pad));
+    const sy = Math.max(0, Math.floor(rawY - pad));
+    const ex = Math.min(img.width, Math.ceil(rawX + rawW + pad));
+    const ey = Math.min(img.height, Math.ceil(rawY + rawH + pad));
+
+    return { sx, sy, sw: ex - sx, sh: ey - sy };
+  }
+
+  // 余白カット済みの線画をキャンバス枠いっぱい（96%）に拡大描画
   function renderLineArtFromUrl(dataUrl) {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -1010,13 +1093,23 @@
         lineartCtx.fillStyle = '#FFFFFF';
         lineartCtx.fillRect(0, 0, w, h);
 
-        const scale = Math.min((w * 0.92) / img.width, (h * 0.92) / img.height);
-        const drawW = img.width * scale;
-        const drawH = img.height * scale;
+        const bounds = detectContentBounds(img);
+
+        // キャンバス枠の96%いっぱいにフィットさせる
+        const fillRatio = 0.96;
+        const scale = Math.min((w * fillRatio) / bounds.sw, (h * fillRatio) / bounds.sh);
+        const drawW = bounds.sw * scale;
+        const drawH = bounds.sh * scale;
         const offsetX = (w - drawW) / 2;
         const offsetY = (h - drawH) / 2;
 
-        lineartCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        lineartCtx.imageSmoothingEnabled = true;
+        lineartCtx.imageSmoothingQuality = 'high';
+        lineartCtx.drawImage(
+          img,
+          bounds.sx, bounds.sy, bounds.sw, bounds.sh,
+          offsetX, offsetY, drawW, drawH
+        );
         resolve();
       };
       img.onerror = () => reject(new Error('生成された画像の読み込みに失敗しました。'));
@@ -1184,7 +1277,7 @@
     link.click();
   });
 
-  // ===== 8. 音声録音 & Gemini API（画像生成） =====
+  // ===== 8. 音声録音 & Gemini API（忠実再現＋縦横最適化） =====
   function showStatus(title, sub, { recording = false, loading = false } = {}) {
     statusTitle.textContent = title;
     statusSub.innerHTML = sub;
@@ -1211,7 +1304,6 @@
       return;
     }
 
-    // 1日の生成上限チェック
     if (dailyLimit > 0 && getTodayUsageCount() >= dailyLimit) {
       limitModal.classList.add('open');
       return;
@@ -1277,6 +1369,7 @@
 
   async function processVoiceToColoringPage(audioBlob, mimeType) {
     const { apiKey, audioModel, imageModel } = getSettings();
+    const orientation = getCanvasOrientationInfo();
     state.isGenerating = true;
     micBtn.disabled = true;
 
@@ -1285,17 +1378,20 @@
 
       const base64Audio = await blobToBase64(audioBlob);
 
-      // Step 1: 音声を直接Geminiへ送り、子どもの意図理解＋塗り絵プロンプト生成
+      // Step 1: 音声を忠実に英語プロンプト化（勝手な幼児向けデフォルメを禁止）
       const step1Url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(audioModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const systemInstruction = `
-あなたは5歳の子ども向け塗り絵アプリのアシスタントです。
-添付された子どもの音声を聞き取り、JSON形式のみで出力してください。
-ルール:
-1. child_title: 子どもが喜ぶひらがな中心の短いタイトル（例：「ケーキをたべる きょうりゅう」「かわいい うさぎさん」）
-2. image_prompt: 画像生成AIに渡す英語プロンプト。5歳児が楽しく指で塗れる日本の可愛い絵本タッチの塗り絵になるよう、以下を必ず含めて具体的に描写すること。
-   "Cute Japanese children's coloring book page for a 5-year-old kid, thick bold uniform black outlines, pure solid white background, adorable simple shapes, large closed white areas easy to color, no shading, no grayscale, no hatching, no gradients, no color, no text, clean black and white line art only, centered composition"
-3. 音声が聞き取れない・無音だった場合は、かわいい動物や乗り物の楽しい塗り絵を自動提案すること。
+あなたは塗り絵アプリのプロンプト変換アシスタントです。
+添付された音声リクエストを正確に聞き取り、話し手のニュアンスやテイストを一切改変せずに忠実な塗り絵用プロンプトへ変換し、JSON形式のみで出力してください。
+
+【厳守ルール】
+1. display_title: 音声でリクエストされた内容をそのまま簡潔に表す日本語タイトル（勝手な言い換えや幼児語化をしない）。
+2. image_prompt: 音声で話された被写体・ポーズ・雰囲気・画風（かっこいい、リアル、アニメ風、かわいい、細かいなど）を忠実に英語で描写すること。
+   - 「子ども向け」「幼児向け」「cute / chibi / cartoon / adorable」などのデフォルメ表現は、話し手が明示的に「かわいく」「ちびキャラ」等と言った場合を除き、絶対に勝手に追加しないこと。
+   - 塗り絵として成立させるため、末尾に以下の技術条件のみを必ず付与すること:
+     "Black and white coloring page line art only, crisp clean solid black outlines on a pure solid white background, no color, no shading, no grayscale, no gradients, no hatching, no text, no border, no frame, large subject ${orientation.promptHint}"
+3. 音声が完全に無音または判別不能な場合のみ、動物の線画を提案すること。
 `;
 
       const step1Res = await fetch(step1Url, {
@@ -1306,7 +1402,7 @@
           contents: [{
             parts: [
               { inlineData: { mimeType: mimeType.split(';')[0], data: base64Audio } },
-              { text: 'この音声リクエストから塗り絵のJSONを作成してください。' }
+              { text: 'この音声リクエストを忠実に反映した塗り絵用JSONを作成してください。' }
             ]
           }],
           generationConfig: {
@@ -1314,10 +1410,10 @@
             responseSchema: {
               type: 'OBJECT',
               properties: {
-                child_title: { type: 'STRING' },
+                display_title: { type: 'STRING' },
                 image_prompt: { type: 'STRING' }
               },
-              required: ['child_title', 'image_prompt']
+              required: ['display_title', 'image_prompt']
             }
           }
         })
@@ -1333,13 +1429,18 @@
       const parsed = JSON.parse(rawText);
 
       showStatus(
-        `「${parsed.child_title}」を かいているよ！`,
+        `「${parsed.display_title}」を かいているよ！`,
         'もうすぐ できあがるよ〜！',
         { loading: true }
       );
 
-      // Step 2: 塗り絵の線画生成（モデル名に応じてエンドポイントを自動切替）
-      const generatedDataUrl = await generateLineArtImage(apiKey, imageModel, parsed.image_prompt);
+      // Step 2: 塗り絵の線画生成
+      const generatedDataUrl = await generateLineArtImage(
+        apiKey,
+        imageModel,
+        parsed.image_prompt,
+        orientation.aspectRatio
+      );
 
       // 成功時のみ1日のカウントを加算
       setTodayUsageCount(getTodayUsageCount() + 1);
@@ -1352,21 +1453,21 @@
       state.currentLineArtDataUrl = generatedDataUrl;
       await renderLineArtFromUrl(generatedDataUrl);
 
-      promptPill.textContent = `🎨 ${parsed.child_title}`;
+      promptPill.textContent = `🎨 ${parsed.display_title}`;
       promptPill.classList.add('visible');
 
       hideStatus();
     } catch (err) {
       console.error(err);
       hideStatus();
-      alert(`うまく絵を作れませんでした。\n設定のAPIキーやモデル名、Google AI Studioの課金設定を確認してください。\n\n詳細: ${err.message}`);
+      alert(`うまく絵を作れませんでした。\n設定のAPIキーやモデル名、Google AI Studioの残高を確認してください。\n\n詳細: ${err.message}`);
     } finally {
       state.isGenerating = false;
       micBtn.disabled = false;
     }
   }
 
-  async function generateLineArtImage(apiKey, modelName, prompt) {
+  async function generateLineArtImage(apiKey, modelName, prompt, aspectRatio) {
     // Imagen系モデルの場合（:predict エンドポイント）
     if (modelName.toLowerCase().startsWith('imagen-')) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:predict?key=${encodeURIComponent(apiKey)}`;
@@ -1377,7 +1478,7 @@
           instances: [{ prompt }],
           parameters: {
             sampleCount: 1,
-            aspectRatio: '4:3'
+            aspectRatio
           }
         })
       });
